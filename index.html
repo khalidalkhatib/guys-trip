@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guys trip 2027</title>
+<meta name="claude:search" content="A group trip planner where friends pick their name, tap the days they're free on a calendar that shades the weeks before Ramadan and grays out Ramadan itself, and submit or edit their availability. Below, destinations open like an accordion to show things to do and a sideways strip of vacation-home cards with specs, amenities, hearts and photo links. Works like a group poll plus a trip shortlist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f7fa,#0a1620);--panel:light-dark(#fff,#12232f);--ink:light-dark(#0d1b26,#e9f0f5);--mute:light-dark(#566573,#9fb0bd);--deep:#0f2a3d;--line:light-dark(#dbe3ea,#22384a);--acc:#ff6a3d;--go:#2e9d6a;--soft:light-dark(#d6e8fb,#1d3a5a);--off:light-dark(#b9c0c6,#3b454d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;margin:0}
+a{color:inherit}button,select,input{font:inherit}button{cursor:pointer}
+[hidden]{display:none!important}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--deep);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{position:relative;z-index:1;padding-top:30px;padding-bottom:26px;display:grid;gap:18px}
+.hero h1{font-size:clamp(32px,6vw,50px);font-weight:800}
+.hero p{margin:8px 0 0;color:#c9dbe8;max-width:62ch}
+.hero svg.bg{position:absolute;inset:auto 0 0 0;width:100%;height:55%;z-index:0}
+.box{background:var(--panel);color:var(--ink);border-radius:18px;padding:16px;display:grid;gap:14px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.who{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.who label{display:grid;gap:4px;font-weight:600;font-size:14px}
+.who select,.who input{font-size:16px;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-width:200px}
+.btn{min-height:44px;padding:10px 18px;border-radius:10px;border:0;background:var(--acc);color:#fff;font-weight:800}
+.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.status{font-size:14px;color:var(--mute)}
+.key{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--mute)}
+.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.months{max-width:520px}
+.mtabs{display:flex;gap:6px;margin-bottom:10px}
+.mt{min-height:40px;padding:6px 16px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);font-weight:600}
+.mt[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mo h3{font-size:16px;margin-bottom:6px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}
+.cal .dw{font-size:12px;color:var(--mute);padding:2px 0}
+.d{position:relative;min-height:42px;border:0;border-radius:8px;background:var(--bg);color:var(--ink);font-weight:600;font-size:14px;padding:2px}
+.d.th{box-shadow:inset 0 -3px 0 var(--line)}
+.d.c{background:var(--soft);color:light-dark(#1f4f86,#bcd6f2)}
+.d.r,.d.p{background:var(--off);color:light-dark(#5a636b,#7f8a93);cursor:default}
+.d.p{opacity:.35;background:transparent}
+.d.on{background:var(--go);color:#fff}
+.d .mo1{display:block;font-size:10px;line-height:1;color:var(--acc)}.d.on .mo1{color:#fff}
+.d i{position:absolute;right:3px;top:2px;font-style:normal;font-size:10px;font-weight:800;color:var(--acc)}
+.d.on i{color:#fff}
+.d.r::after{content:"☾";position:absolute;left:3px;top:1px;font-size:10px}
+.wins{display:grid;gap:6px}
+.win{display:grid;grid-template-columns:8.5em minmax(0,1fr) 2em;gap:10px;align-items:center;font-size:14px}
+.win .t{height:12px;border-radius:6px;background:var(--line)}
+.win .t i{display:block;height:100%;border-radius:6px;background:var(--go)}
+.win small{grid-column:2/4;color:var(--mute);margin-top:-6px}
+</style>
+<header class="hero">
+<svg class="bg" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<path d="M0 300 L0 170 L140 80 L230 150 L360 40 L470 140 L560 90 L700 190 L800 110 L930 30 L1050 140 L1200 70 L1200 300Z" fill="#1d4560"/>
+<path d="M360 40 L395 72 L375 70 L360 84 L345 70 L325 74Z M930 30 L968 66 L946 62 L930 78 L914 62 L892 66Z M140 80 L170 100 L150 98 L140 108 L128 99 L112 100Z" fill="#fff"/>
+<path d="M0 300 L0 230 L180 170 L330 230 L480 180 L640 240 L820 175 L1000 235 L1200 190 L1200 300Z" fill="#2c6383"/>
+</svg>
+<div class="wrap">
+<div>
+<h1>Guys trip 2027</h1>
+<p>Thursday to Sunday, before Ramadan. Pick your name, tap every day you're free, and submit. Come back any time to change it.</p>
+</div>
+<div class="box">
+<div class="who">
+<label>Your name<select id="who"></select></label>
+<label id="otherL" hidden>Type your name<input id="other" autocomplete="given-name"></label>
+<button class="btn" id="save">Submit</button>
+<button class="btn ghost" id="copy">Copy my dates</button>
+<span class="status" id="st" role="status"></span>
+</div>
+<div class="key"><span style="--c:var(--go)">You're free</span><span style="--c:var(--soft)">Close to Ramadan, better to avoid</span><span style="--c:var(--off)">Ramadan (expected from Feb 8)</span><span style="--c:var(--acc)">Number = guys free that day</span></div>
+<div class="months" id="cal"></div>
+<div><h3 style="font-size:18px;margin-bottom:8px">Best Thursday–Sunday stretches so far</h3><div class="wins" id="wins"></div></div>
+</div>
+</div>
+</header>
+
+<style>
+.dests .wrap{padding-top:26px;padding-bottom:40px}
+.dests h2{font-size:clamp(26px,4vw,34px);margin-bottom:4px}
+.dests .sub{color:var(--mute);margin:0 0 14px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;overflow:hidden}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 14px;min-height:64px}
+summary::-webkit-details-marker{display:none}
+summary .ic{width:56px;height:40px;border-radius:8px;overflow:hidden}
+summary .ic svg{width:100%;height:100%;display:block}
+summary b{font-size:19px;display:block}
+summary span.m{font-size:13px;color:var(--mute)}
+summary .ch{font-size:22px;transition:transform .2s}
+details[open] .ch{transform:rotate(90deg)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:6px;color:#fff;margin-right:6px}
+.inner{padding:0 14px 16px;display:grid;gap:12px}
+.acts{display:grid;grid-auto-flow:column;grid-auto-columns:min(46%,220px);gap:10px;overflow-x:auto;scroll-snap-type:x mandatory}
+.acts figure{margin:0;scroll-snap-align:start;border-radius:12px;overflow:hidden;background:var(--bg);border:1px solid var(--line)}
+.acts img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.acts figcaption{padding:6px 8px 8px;font-size:13px;font-weight:600;line-height:1.3}
+.acts small{display:block;font-weight:400;font-size:10px;color:var(--mute);margin-top:3px}
+.more-ideas{font-size:13px;color:var(--mute);margin:0}
+.todo{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.todo li{font-size:14px;padding:4px 10px;border-radius:999px;background:light-dark(#eef3f7,#1b3142)}
+.fly{font-size:14px;color:var(--mute);margin:0}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:min(82%,300px);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.card{scroll-snap-align:start;background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card .ph{aspect-ratio:16/10;background:var(--line)}
+.card .ph img,.card .ph svg{width:100%;height:100%;object-fit:cover;display:block}
+.card .b{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:17px}
+.spec{font-size:13px;color:var(--mute)}
+.am{font-size:13px;margin:0}
+.act{margin-top:auto;display:flex;gap:8px;padding-top:6px}
+.act a{min-height:44px;display:inline-flex;align-items:center;padding:8px 14px;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none}
+.heart{min-height:44px;min-width:56px;border-radius:10px;border:2px solid var(--line);background:transparent;color:var(--ink);font-weight:700}
+.heart[aria-pressed=true]{border-color:var(--acc);background:var(--acc);color:#fff}
+.nav{display:flex;gap:8px;justify-content:flex-end}
+.nav button{min-height:40px;min-width:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.rank{margin-top:30px;padding-top:6px}
+#rk{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:8px;max-width:520px}
+#rk li{display:grid;grid-template-columns:2em minmax(0,1fr) auto auto;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 8px 6px 12px;font-weight:600}
+#rk li b{color:var(--acc);font-size:20px}
+#rk button{min-height:44px;min-width:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:18px}
+#rk button:disabled{opacity:.3}
+.note{font-size:13px;color:var(--mute);margin-top:16px}
+</style>
+<main class="dests">
+<div class="wrap">
+<h2>Where to?</h2>
+<p class="sub">Tap a spot to see things to do and the houses. Heart the ones you'd book, then hit Submit up top.</p>
+<div id="list"></div>
+<section class="rank" aria-labelledby="rkT"><h2 id="rkT">Rank the spots</h2><p class="sub">Using the name you picked up top. Put your favorite first with the arrows, then hit Submit at the top or the button below.</p><ol id="rk"></ol><button class="btn" id="save2">Submit my picks</button><h3 style="margin:22px 0 8px;font-size:18px">Group ranking so far</h3><div class="wins" id="grk"></div></section>
+<p class="note">Specs come from the listings as of December 2026. Tap "Photos" to see each room, or "Listing" for the full page. Ramadan dates follow the astronomical forecast and depend on the moon sighting.</p>
+</div>
+</main>
+
+<style>
+#gal{position:fixed;inset:0;z-index:50;background:#081118;display:flex;flex-direction:column;color:#fff}
+#gal header{display:flex;align-items:center;gap:12px;padding:12px 16px}
+#gal header h3{font-size:18px;flex:1}
+#gal button{min-height:44px;min-width:44px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font-size:20px}
+#galS{flex:1;display:grid;grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;scroll-snap-type:x mandatory}
+#galS figure{margin:0;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 16px;gap:10px}
+#galS img{max-width:100%;max-height:72vh;object-fit:contain;border-radius:10px}
+#galS figcaption{font-weight:600}
+#gal .gnav{display:flex;justify-content:center;gap:16px;padding:10px 0 18px}
+.phb{all:unset;cursor:pointer;display:block;width:100%;height:100%;position:relative}
+.phb:focus-visible{outline:3px solid var(--acc)}
+.cnt{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px}
+.beds{font-size:13px}
+.pbtn,.morebtn{min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid var(--ink);background:transparent;color:var(--ink);font-weight:600}
+.nav{flex-wrap:wrap;align-items:center}.morebtn{margin-right:auto}
+summary .ic img{width:100%;height:100%;object-fit:cover;display:block}
+.card.feat{border-color:var(--acc)}
+</style>
+<div id="gal" hidden role="dialog" aria-modal="true" aria-labelledby="galT"><header><h3 id="galT"></h3><button id="galX" aria-label="Close photos">✕</button></header><div id="galS"></div><div class="gnav"><button data-gn="-1" aria-label="Previous photo">‹</button><button data-gn="1" aria-label="Next photo">›</button></div></div>
+<script>
+{
+const NAMES=["Khalid","Beshr","Yusef","Mohamed","Abood","Mustafa","Fady","Majd"];
+const RAM="2027-02-08",CAUTION="2027-01-25",END=new Date(2027,1,28);
+const D=[
+{id:"pc",acts:[["Ski Park City Mountain","img/act_pcski.jpg","Rudi Riet, CC BY-SA 2.0"],["Snowmobile tour","img/act_snowmobile.jpg","Anthere, CC BY-SA 3.0"],["Snow tubing","img/act_tubing1.jpg","NativeForeigner, CC BY-SA 3.0"]],k:"snow",n:"Park City, Utah",f:"Nonstop DFW to Salt Lake City, then about 40 min on the highway.",h:205,todo:["Ski Park City or Deer Valley","Snowmobile tour","Swim in the Homestead Crater hot spring","Snow tubing"]},
+{id:"sb",acts:[["Ski day at Loveland","img/act_loveland.jpg","Mitch Bennett, CC BY 2.0"],["Snow tubing","img/act_tubing2.jpg","NativeForeigner, CC BY-SA 3.0"],["Snowmobile tour","img/act_snowmobile2.jpg","North Shore Rescue, CC BY 2.0"],["Skating on Evergreen Lake (freezes in winter)","img/act_evlake.jpg","Chris Light, CC BY-SA 4.0"],["Red Rocks Amphitheatre","img/act_redrocks.jpg","Sarbjit Bahga, CC BY-SA 4.0"]],k:"snow",n:"Colorado",f:"Nonstop DFW to Denver, then about 1 hour west to the top picks in Evergreen (the Steamboat houses are about 3 hours, or fly into Hayden).",h:195,todo:["Ski day at Loveland or Echo Mountain (about 45–60 min from Evergreen)","Ice skating on Evergreen Lake","Indian Hot Springs in Idaho Springs","Red Rocks Amphitheatre","Steamboat: ski, Strawberry Park Hot Springs, snowmobiling"]},
+{id:"tp",k:"warm",n:"Tampa Bay, Florida",f:"Nonstop DFW to Tampa (TPA), about 2.5 hours, then about 30 min to the houses near Clearwater. No passport needed. Usually low 70s by day.",h:30,todo:["Clearwater Beach","Dolphin-watching boat tour","Kayak or paddleboard the mangroves","Busch Gardens roller coasters","Ybor City and the Tampa Riverwalk"]},
+{id:"cb",acts:[["Boat to El Arco","img/act_arco.jpg","Diego Delso, CC BY-SA 4.0"],["Whale watching (January is peak season)","img/act_whale.jpg","Giles Laurent, CC BY-SA 4.0"],["ATV desert and dune tour","img/act_atv.jpg","Ltz Raptor, CC BY-SA 3.0"],["Land's End beaches and snorkeling","img/act_landsend.jpg","Thelmadatter, CC BY-SA 4.0"]],k:"warm",n:"Cabo San Lucas, Mexico",f:"Nonstop DFW to Los Cabos (SJD), about 2.5 hours. Passport needed. Usually high 70s by day.",h:200,todo:["Boat to El Arco and Land's End","Whale watching (January is peak season)","ATV or UTV desert and beach tour","Snorkel at Chileno or Santa Maria Bay","Deep-sea fishing","San José del Cabo old town"]}
+];
+const A="https://www.airbnb.com/rooms/",V="https://www.vrbo.com/";
+const H=[
+{id:"pcA",d:"pc",n:"The Summit: Hot Tub, Ski Views, Arcade Loft",s:"14 guests · 4 BR · 11 beds · 4 baths · 5.0★ (10) · Kamas, UT",u:"https://www.airbnb.com/rooms/1736983620779891947",a:"Private hot tub, arcade loft (2 classic cabinets with 12+ games each, plus Pac-Man and Rampage), mountain views, gas fireplace, sauna shower",beds:"King · Queen · King · Loft with 4 bunks",img:"img/sum_ext.jpg",g:[["Kitchen & dining","img/sum_0_cover.jpg"],["Hot tub","img/sum_hottub.jpg"],["Arcade","img/sum_arcade.jpg"],["Kitchen","img/sum_1_full_kitchen.jpg"],["Bedroom 1 · King","img/sum_2_bedroom_1.jpg"],["Bedroom 2 · Queen","img/sum_3_bedroom_2.jpg"],["Bedroom 3 · King","img/sum_4_bedroom_3.jpg"],["Loft · 4 bunks + arcade","img/sum_5_bedroom_4.jpg"]],f:1},
+{id:"pcB",d:"pc",n:"Spa + Workation, 10 Min to Deer Valley",s:"15 guests · 4 BR · 11 beds · 3.5 baths · 4.97★ (131) · Park City",u:"https://www.airbnb.com/rooms/768049613794364236",a:"Private hot tub, basement arcade and pool table, fire pit, 85\" TV, 4-car garage",beds:"King · Queen · Queen · Bunk room (2 doubles + 2 singles) · Loft with 2 singles",img:"img/spa_0_cover.jpg",g:[["Kitchen","img/spa_4_full_kitchen.jpg"],["Arcade room","img/spa_2_living_room_2.jpg"],["Bedroom 1 · King","img/spa_5_bedroom_1.jpg"],["Bedroom 2 · Queen","img/spa_6_bedroom_2.jpg"],["Bedroom 3 · Queen","img/spa_7_bedroom_3.jpg"],["Bunk room","img/spa_8_bedroom_4.jpg"],["Loft · 2 singles","img/spa_3_living_room_3.jpg"],["Hot tub","img/spa_9_hot_tub.jpg"]],f:1},
+{id:"pcC",d:"pc",n:"Deer Valley Lake & Ski View Manor",s:"10 guests (sleeps up to 12) · 4 BR · 8 beds · 4 full + 2 half baths · 5.0★ (13) · Heber, UT",u:"https://www.airbnb.com/rooms/1587175873824676367",a:"3 king suites, lake and ski views, balcony, 2 living rooms, garage. No hot tub or game room listed.",beds:"King · King · King · Bunk room with 4 singles",img:"img/dv_0_cover.jpg",g:[["Kitchen","img/dv_3_full_kitchen.jpg"],["Living room 2","img/dv_2_living_room_2.jpg"],["Bedroom 1 · King","img/dv_4_bedroom_1.jpg"],["Bedroom 2 · King","img/dv_5_bedroom_2.jpg"],["Bedroom 3 · King","img/dv_6_bedroom_3.jpg"],["Bunk room · 4 singles","img/dv_7_bedroom_4.jpg"]],f:1},
+{id:"pc1",d:"pc",n:"Gorgeous Mountain Chateau",s:"7 BR · 11 beds · 4.95★ (44)",u:A+"11601459",a:"Private hot tub, heated outdoor pool, valley views, at the base of Utah Olympic Park"},
+{id:"pc2",d:"pc",n:"Park Ave Ski Chalet",s:"6 BR · 11 beds",u:"https://airbnb.com/h/luxurychaletwalktoskitown6bed",a:"Pro-grade game room, 7-person hot tub, 2 stone fireplaces, walk to Main St"},
+{id:"pc3",d:"pc",n:"Luxe Park City Escape",s:"6 BR · 7 beds",u:A+"1502412911044843076",a:"Hot tub, sauna, theater room, game room, near Deer Valley"},
+{id:"pc4",d:"pc",n:"Walk-to-Ski 8BR",s:"8 BR · 13 beds",u:A+"1179143904634469731",a:"Walk to ski, ping pong, shuffleboard, basketball hoop, hot tub"},
+{id:"pc5",d:"pc",n:"Ski-in/out Theater House",s:"Check listing for beds",u:A+"1517623742792054125",a:"Ski-in/ski-out, theater room, game room, hot tub"},
+{id:"evA",d:"sb",n:"Elk Meadow: Hot Tub & Game Room",s:"10 guests · 5 BR · 6 beds · 3 baths · 5.0★ (214) · Evergreen, CO",u:"https://www.airbnb.com/rooms/645789024104616555",a:"Saltwater hot tub, game room with air hockey, foosball, arcade and basketball shootout, cornhole",beds:"King · Queen · Bunk · Queen · King",img:"img/elk_0_cover.jpg",g:[["Kitchen","img/elk_2_full_kitchen.jpg"],["Game room","img/elk_x3.jpg"],["Bedroom 1 · King","img/elk_3_bedroom_1.jpg"],["Bedroom 2 · Queen","img/elk_4_bedroom_2.jpg"],["Bedroom 3 · Bunk","img/elk_5_bedroom_3.jpg"],["Bedroom 4 · Queen","img/elk_6_bedroom_4.jpg"],["Bedroom 5 · King","img/elk_7_bedroom_5.jpg"],["Hot tub","img/elk_8_hot_tub.jpg"]],f:1},
+{id:"evB",d:"sb",n:"Evergreen Mountain Home: Hot Tub & Deck",s:"8 guests · 5 BR · 9 beds · 3 baths · 5.0★ (12) · Evergreen, CO",u:"https://www.airbnb.com/rooms/1753393541439880982",a:"Hot tub, wraparound deck with mountain views, game room with foosball and retro arcade, gas fireplace",beds:"King · Queen · Queen · 2 bunks · 2 singles",img:"img/evg_x0.jpg",g:[["Kitchen","img/evg_x17.jpg"],["Hot tub","img/evg_hottub.jpg"],["Game room","img/evg_x23.jpg"],["Retro arcade","img/evg_x25.jpg"],["Living room","img/evg_x13.jpg"],["Bedroom","img/evg_x5.jpg"],["Bedroom","img/evg_x6.jpg"],["Bedroom","img/evg_x7.jpg"],["Bunk room","img/evg_x8.jpg"],["Bedroom","img/evg_x9.jpg"]],f:1},
+{id:"sb1",d:"sb",n:"Movie Theater & Views Home",s:"6 BR · 11 beds · own bath each",u:A+"1532783",a:"Movie theater, game room, hot tub, fire pit"},
+{id:"sb2",d:"sb",n:"Bella Vista Lodge",s:"5 BR · sleeps 14 · 10/10 on Vrbo",u:V+"20077899",a:"Ski-in/ski-out by the gondolas, grotto hot tub, pool table, shuffleboard, Ms. Pac-Man"},
+{id:"sb3",d:"sb",n:"Andalusian Lodge",s:"5 BR · 8 beds · 5.0★",u:A+"918171336410421938",a:"Hot tub, fire pit, game room, near the Yampa River"},
+{id:"sb4",d:"sb",n:"New Luxury Home, Big Deck",s:"5 BR · 9 beds · 4.89★ (55)",u:A+"48033669",a:"Private hot tub, great room with foosball and game table"},
+{id:"sb5",d:"sb",n:"Big Views Mountain Home",s:"6 BR · 8 beds",u:A+"29877421",a:"Private hot tub, boot-warmer locker room, 75\" and 85\" TVs, free bus across the street"},
+{id:"tpA",d:"tp",n:"GAME ON! Heated Pool, Pickleball, Outdoor Theater",s:"16+ guests · 5 BR · 8 beds · 3 baths · 4.91★ (34) · Seminole, FL",u:"https://www.airbnb.com/rooms/1663355236202854011",a:"Heated pool, outdoor theater with 85\" TV, pickleball and basketball court, game room with pool table, arcade, air hockey and pop-a-shot, fire pit. Beach about 5 min away. No hot tub listed.",beds:"Game room: 2 queen-over-full trundles · 4 bedrooms with a king each",img:"img/tp_sem11.jpg",g:[["Outdoor theater","img/tp_sem20.jpg"],["Game room","img/tp_sem37.jpg"],["Arcade","img/tp_sem43.jpg"],["Courts","img/tp_sem25.jpg"],["Living room","img/tp_sem44.jpg"],["Bedroom","img/tp_sem5.jpg"],["Bedroom","img/tp_sem6.jpg"],["Bedroom","img/tp_sem7.jpg"],["Bedroom","img/tp_sem8.jpg"],["Bedroom","img/tp_sem9.jpg"]],f:1},
+{id:"tpB",d:"tp",n:"Vacation Vibe: Heated Pool, Outdoor Lounge, Courts",s:"12 guests · 4 BR · 6 beds · 3 baths · 4.93★ (45) · Largo, FL",u:"https://www.airbnb.com/rooms/1583779902258621477",a:"Heated pool, outdoor lounge with TV, basketball and pickleball court, game room with pool table and arcade, fire pit. Clearwater beaches about 10 min. No hot tub listed.",beds:"King · King · 2 fulls · Full-over-full bunk",img:"img/tp_lrg9.jpg",g:[["Outdoor lounge","img/tp_lrg18.jpg"],["Courts","img/tp_lrg26.jpg"],["Fire pit","img/tp_lrg24.jpg"],["Kitchen","img/tp_lrg40.jpg"],["Living room","img/tp_lrg36.jpg"],["Bedroom 1 · King","img/tp_lrg5.jpg"],["Bedroom 2 · King","img/tp_lrg6.jpg"],["Bedroom 3 · 2 fulls","img/tp_lrg7.jpg"],["Bunk room","img/tp_lrg8.jpg"]],f:1},
+{id:"cbA",d:"cb",n:"Villa Agave: Ocean-View Estate, Pool & Jacuzzi",s:"15 guests · 4 BR · 7 beds · 5 baths · 5.0★ (3) · Cabo San Lucas",u:"https://www.airbnb.com/rooms/1797375417242437535",a:"Private pool and hot tub, ocean views with a terrace off each bedroom, daily housekeeping and concierge",beds:"King · 2 queens · 2 queens · 2 fulls",img:"img/cb_agv0.jpg",g:[["Pool & hot tub","img/cb_agv1.jpg"],["Kitchen","img/cb_agv33.jpg"],["Dining","img/cb_agv5.jpg"],["Bedroom · King","img/cb_agv21.jpg"],["Bedroom · 2 queens","img/cb_agv13.jpg"],["Bedroom","img/cb_agv15.jpg"],["Bedroom","img/cb_agv16.jpg"],["Terrace view","img/cb_agv30.jpg"]],f:1},
+{id:"cbB",d:"cb",n:"Cabo Costa: Jacuzzi & Ocean Views",s:"8–10 guests · 4 BR · 6 beds · 4.5 baths · New listing · Cabo San Lucas",u:"https://www.airbnb.com/rooms/1806257683163898786",a:"Private jacuzzi, shared infinity pool, gym, fire pit, ocean-view balcony. Concierge can set up a chef and activities.",beds:"King · King · Bunk (2 fulls) · Bunk (2 singles)",img:"img/cb_cst41.jpg",g:[["Kitchen","img/cb_cst45.jpg"],["Bedroom 1 · King","img/cb_cst50.jpg"],["Bedroom · King","img/cb_cst44.jpg"],["Bunk room","img/cb_cst51.jpg"],["Infinity pool","img/cb_cst57.jpg"],["Ocean-view terrace","img/cb_cst53.jpg"]],f:1},
+];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const slug=s=>String(s).trim().toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40);
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const now=new Date(),TODAY=iso(now);
+let me={name:"",days:[],homes:[],rank:[]},people=[],db=null,loadedFor="",mi=null;
+
+function art(d){
+  const h=d.h,c1=`hsl(${h} 45% 30%)`,c2=`hsl(${h} 40% 45%)`,sky=d.k=="snow"?`hsl(${h} 55% 80%)`:`hsl(${h} 85% 78%)`;
+  if(d.k=="snow")return `<svg viewBox="0 0 300 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="190" fill="${sky}"/><path d="M0 190 L0 110 L60 50 L110 112 L170 30 L230 104 L300 64 L300 190Z" fill="${c1}"/><path d="M170 30 L190 52 L178 50 L170 60 L162 50 L150 53Z M60 50 L76 66 L66 64 L60 72 L54 64 L44 66Z" fill="#fff"/><path d="M0 190 L0 150 C80 134 160 170 300 144 L300 190Z" fill="#f4f9fd"/><path d="M30 160 l9 -28 l9 28Z M50 162 l8 -22 l8 22Z M240 156 l9 -30 l9 30Z" fill="${c2}"/></svg>`;
+  if(d.id=="cb")return `<svg viewBox="0 0 300 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="190" fill="#9fd3ec"/><circle cx="220" cy="52" r="20" fill="#fff3d6"/><path d="M0 120 L300 120 L300 190 L0 190Z" fill="#1f7fb3"/><path d="M40 120 L60 70 L84 72 L100 120Z M84 120 L92 96 L108 120Z" fill="#b08a62"/><path d="M0 160 C80 150 200 172 300 158 L300 190 L0 190Z" fill="#f1dcb4"/></svg>`;
+  if(d.id=="se")return `<svg viewBox="0 0 300 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="190" fill="${sky}"/><circle cx="240" cy="50" r="20" fill="#fff3d6"/><path d="M0 190 L0 116 L30 116 L36 62 L84 62 L90 116 L140 116 L150 84 L200 84 L208 124 L300 124 L300 190Z" fill="#b5462a"/><path d="M0 190 L0 158 C90 146 200 168 300 154 L300 190Z" fill="#7a2d1b"/></svg>`;
+  return `<svg viewBox="0 0 300 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="190" fill="${sky}"/><circle cx="70" cy="56" r="22" fill="#fff6dc"/><path d="M0 190 L0 130 C70 108 140 140 220 116 C260 106 280 112 300 108 L300 190Z" fill="#c98f5a"/><path d="M206 176 V96 a9 9 0 0 1 18 0 V176Z M206 132 h-14 V114 a6 6 0 0 1 12 0 V122 M224 126 h14 V104 a6 6 0 0 1 12 0 V134 h-26" fill="#3f6b3a"/><rect x="0" y="160" width="300" height="30" fill="#9c6a3f"/></svg>`;
+}
+
+/* ---------- people & calendar ---------- */
+function allNames(){const s=new Map(NAMES.map(n=>[slug(n),n]));people.forEach(p=>{if(!s.has(slug(p.name)))s.set(slug(p.name),p.name)});return [...s.values()]}
+function renderWho(){
+  const cur=$("who").value;
+  $("who").innerHTML=`<option value="">Pick your name</option>`+allNames().map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join("");
+  $("who").value=cur&&[...$("who").options].some(o=>o.value==cur)?cur:(me.name&&allNames().includes(me.name)?me.name:"");
+}
+function countOn(day){return people.filter(p=>Array.isArray(p.days)&&p.days.includes(day)).length}
+function renderCal(){
+  const S=new Date(2027,0,1),E=new Date(2027,1,13);
+  let cells="SMTWTFS".split("").map(c=>`<div class="dw">${c}</div>`).join("")+"<div></div>".repeat(S.getDay());
+  for(let dt=new Date(S);dt<=E;dt.setDate(dt.getDate()+1)){
+    const k=iso(dt),i=dt.getDate(),past=k<TODAY,ram=k>=RAM,cau=!ram&&k>=CAUTION,on=me.days.includes(k),c=countOn(k),dow=dt.getDay(),mo=i==1;
+    const cls=["d",past?"p":ram?"r":cau?"c":"",on?"on":"",dow>=4||dow==0?"th":""].join(" ");
+    cells+=`<button class="${cls}" data-day="${k}" ${past||ram?"disabled":""} aria-pressed="${on}" aria-label="${dt.toDateString()}${ram?", Ramadan":cau?", close to Ramadan":""}${c?`, ${c} free`:""}">${mo?`<b class="mo1">${dt.toLocaleString("en-US",{month:"short"})}</b>`:""}${i}${c&&!past&&!ram?`<i>${c}</i>`:""}</button>`;
+  }
+  $("cal").innerHTML=`<div class="mo"><h3>January 1 – February 13, 2027</h3><div class="cal">${cells}</div></div>`;
+}
+function renderWins(){
+  const rows=[];
+  for(let d=new Date(2026,11,31);iso(d)<="2027-01-28";d.setDate(d.getDate()+1)){
+    if(d.getDay()!=4)continue;
+    const ks=[0,1,2,3].map(o=>iso(new Date(d.getFullYear(),d.getMonth(),d.getDate()+o)));
+    if(ks[3]>=RAM)continue;
+    const who=people.filter(p=>Array.isArray(p.days)&&ks.every(k=>p.days.includes(k)));
+    rows.push({l:`${d.toLocaleString("en-US",{month:"short"})} ${d.getDate()}–${new Date(d.getFullYear(),d.getMonth(),d.getDate()+3).getDate()}`,who,cau:ks[0]>=CAUTION});
+  }
+  const max=Math.max(1,people.length);
+  rows.sort((a,b)=>b.who.length-a.who.length);
+  $("wins").innerHTML=!people.length?`<p class="status">${db?"No one has submitted yet.":"Group results show here for guys signed into Claude. No account? Tap Copy my dates and send it to Khalid in the group chat."}</p>`:rows.map(r=>`<div class="win"><span>${r.l}${r.cau?" ⚠":""}</span><span class="t"><i style="width:${r.who.length/max*100}%"></i></span><b>${r.who.length}</b><small>${r.who.map(p=>esc(p.name)).join(", ")||"Nobody yet"}</small></div>`).join("")+`<p class="status">${people.length} of the group answered. ⚠ means close to Ramadan.</p>`;
+}
+
+/* ---------- destinations ---------- */
+const open=new Set();
+function hearts(id){return people.filter(p=>Array.isArray(p.homes)&&p.homes.includes(id)).length}
+const more=new Set();
+function card(x,d){const c=hearts(x.id),on=me.homes.includes(x.id);
+  return `<article class="card${x.f?" feat":""}"><div class="ph">${x.img?`<button class="phb" data-gal="${x.id}" aria-label="See photos of ${x.n}"><img src="${x.img}" alt="${x.n}" loading="lazy">${x.g?`<span class="cnt">${x.g.length+1} photos</span>`:""}</button>`:art(d)}</div><div class="b"><h3>${x.n}</h3><div class="spec">${x.s}</div>${x.beds?`<div class="beds">🛏 ${x.beds}</div>`:""}<p class="am">${x.a}</p><div class="act">${x.g?`<button class="pbtn" data-gal="${x.id}">Photos</button>`:""}<a href="${x.u}" target="_blank" rel="noopener">Listing</a><button class="heart" data-h="${x.id}" aria-pressed="${on}" aria-label="Heart ${x.n}">♥ ${c||""}</button></div></div></article>`}
+function renderList(){
+  $("list").innerHTML=D.map(d=>{
+    const all=H.filter(x=>x.d==d.id),fe=all.filter(x=>x.f),rest=all.filter(x=>!x.f),show=fe.length&&!more.has(d.id)?fe:all;
+    return `<details data-d="${d.id}" ${open.has(d.id)?"open":""}><summary><span class="ic">${fe[0]?`<img src="${fe[0].img}" alt="">`:art(d)}</span><span><b>${d.n}</b><span class="m"><span class="tag" style="background:${d.k=="snow"?"#3b82c4":"#d0782a"}">${d.k=="snow"?"Snow":"Warm"}</span></span></span><span class="ch" aria-hidden="true">›</span></summary>
+    <div class="inner"><p class="fly">✈ ${d.f}</p>${d.acts?`<div class="acts">${d.acts.map(([t,u,c])=>`<figure><img src="${u}" alt="${t}" loading="lazy"><figcaption>${t}<small>Photo: ${c}</small></figcaption></figure>`).join("")}</div>`:""}<p class="more-ideas"><b>More ideas:</b> ${d.todo.join(" · ")}</p>
+    <div class="strip" id="s-${d.id}">${show.map(x=>card(x,d)).join("")}</div>
+    <div class="nav">${fe.length&&rest.length?`<button class="morebtn" data-more="${d.id}">${more.has(d.id)?"Show top picks only":"Show more houses"}</button>`:""}${show.length>1?`<button data-nav="-1" data-s="${d.id}" aria-label="Previous house">‹</button><button data-nav="1" data-s="${d.id}" aria-label="Next house">›</button>`:""}</div></div></details>`}).join("");
+}
+function openGal(id){const x=H.find(h=>h&&h.id==id);if(!x||!x.g)return;const ph=[["Main photo",x.img],...x.g];
+  $("galT").textContent=x.n;$("galS").innerHTML=ph.map(([c,u])=>`<figure><img src="${u}" alt="${c}"><figcaption>${c}</figcaption></figure>`).join("");
+  $("gal").hidden=false;document.body.style.overflow="hidden";$("galS").scrollLeft=0;$("galX").focus()}
+function closeGal(){$("gal").hidden=true;document.body.style.overflow=""}
+function galGo(n){const s=$("galS");s.scrollBy({left:n*s.clientWidth,behavior:"smooth"})}
+function myRank(){const ids=D.map(d=>d.id);const r=(me.rank||[]).filter(x=>ids.includes(x));ids.forEach(x=>{if(!r.includes(x))r.push(x)});return r}
+function renderRank(){const r=myRank();$("rk").innerHTML=r.map((id,i)=>`<li><b>${i+1}</b><span>${D.find(d=>d.id==id).n}</span><button data-rk="${id}" data-dir="-1" aria-label="Move up" ${i==0?"disabled":""}>↑</button><button data-rk="${id}" data-dir="1" aria-label="Move down" ${i==r.length-1?"disabled":""}>↓</button></li>`).join("");
+  const n=D.length,ranked=people.filter(p=>Array.isArray(p.rank)&&p.rank.length),pts={};D.forEach(d=>pts[d.id]=0);
+  ranked.forEach(p=>p.rank.forEach((id,i)=>{if(id in pts)pts[id]+=n-i}));
+  const max=Math.max(1,...Object.values(pts));
+  $("grk").innerHTML=ranked.length?D.map(d=>({d,v:pts[d.id]})).sort((a,b)=>b.v-a.v).map((o,i)=>`<div class="win"><span>${i+1}. ${o.d.n}</span><span class="t"><i style="width:${o.v/max*100}%"></i></span><b>${o.v}</b></div>`).join("")+`<p class="status">${ranked.length} ranked so far. A 1st place vote earns ${n} points, last place earns 1.</p>`:`<p class="status">No rankings yet.</p>`}
+function renderAll(){renderWho();renderCal();renderWins();renderList();renderRank()}
+function guest(){$("save").hidden=true;$("save2").hidden=true;$("copy").className="btn";status("No Claude account? Pick your name, tap your days, then Copy my dates and send it to Khalid.")}
+function status(t){$("st").textContent=t}
+
+function loadMine(){
+  const p=people.find(p=>slug(p.name)==slug(me.name));
+  if(p&&loadedFor!=slug(me.name)){me.days=[...(p.days||[])];me.homes=[...(p.homes||[])];me.rank=Array.isArray(p.rank)?[...p.rank]:[];loadedFor=slug(me.name);status("Loaded your saved picks. Change them and submit again.")}
+}
+$("who").addEventListener("change",e=>{
+  const v=e.target.value;$("otherL").hidden=v!="__other";
+  if(v=="__other"){me.name=$("other").value.trim();$("other").focus()}else{me.name=v;loadedFor="";me.days=[];me.homes=[];me.rank=[];loadMine()}
+  try{localStorage.setItem("gt-name",me.name)}catch(x){}
+  renderCal();renderList();renderRank();
+});
+$("other").addEventListener("change",e=>{me.name=e.target.value.trim();loadedFor="";loadMine();renderCal();renderList()});
+document.addEventListener("click",e=>{
+  const d=e.target.closest(".d"),h=e.target.closest(".heart"),n=e.target.closest("[data-nav]");
+  if(d&&!d.disabled){const k=d.dataset.day;me.days=me.days.includes(k)?me.days.filter(x=>x!=k):[...me.days,k];d.classList.toggle("on");d.setAttribute("aria-pressed",me.days.includes(k));status("Not submitted yet")}
+  if(h){const id=h.dataset.h;me.homes=me.homes.includes(id)?me.homes.filter(x=>x!=id):[...me.homes,id];h.setAttribute("aria-pressed",me.homes.includes(id));status("Not submitted yet")}
+  const rb=e.target.closest("[data-rk]");if(rb&&!rb.disabled){const r=myRank(),i=r.indexOf(rb.dataset.rk),j=i+ +rb.dataset.dir;[r[i],r[j]]=[r[j],r[i]];me.rank=r;renderRank();status("Not submitted yet");return}
+  const t=e.target.closest(".mt");if(t){mi=+t.dataset.mi;renderCal()}
+  const gb=e.target.closest("[data-gal]");if(gb){openGal(gb.dataset.gal);return}
+  const mb=e.target.closest("[data-more]");if(mb){const k=mb.dataset.more;more.has(k)?more.delete(k):more.add(k);renderList();return}
+  if(e.target.closest("#galX")||e.target.id=="gal"){closeGal();return}
+  const gn=e.target.closest("[data-gn]");if(gn){galGo(+gn.dataset.gn);return}
+  if(n){const s=$("s-"+n.dataset.s);s.scrollBy({left:n.dataset.nav*(s.firstElementChild.offsetWidth+12),behavior:"smooth"})}
+});
+document.addEventListener("keydown",e=>{if($("gal").hidden)return;if(e.key=="Escape")closeGal();if(e.key=="ArrowRight")galGo(1);if(e.key=="ArrowLeft")galGo(-1)});
+document.addEventListener("toggle",e=>{const d=e.target;if(d.tagName=="DETAILS"){d.open?open.add(d.dataset.d):open.delete(d.dataset.d)}},true);
+
+function summary(){
+  const ds=[...me.days].sort().map(k=>{const [y,m,dd]=k.split("-").map(Number);return new Date(y,m-1,dd).toLocaleString("en-US",{weekday:"short",month:"short",day:"numeric"})}).join(", ")||"no dates yet";
+  const hs=H.filter(x=>me.homes.includes(x.id)).map(x=>x.n).join("; ");
+  const rk=myRank().map((id,i)=>`${i+1}. ${D.find(d=>d.id==id).n}`).join(", ");
+  return `${me.name||"Me"} is free: ${ds}.${hs?` Houses I like: ${hs}.`:""} My ranking: ${rk}.`;
+}
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(summary());status("Copied. Paste it in the group chat.")}catch(x){status(summary())}});
+let busy=false,mode="";
+async function apiList(){const r=await fetch("api/people",{cache:"no-store"});if(!r.ok)throw 0;const j=await r.json();if(!Array.isArray(j.people))throw 0;return j.people}
+function gotPeople(list){people=list.filter(p=>p&&typeof p.name=="string");if(me.name)loadMine();renderWho();renderCal();renderWins();renderList();renderRank()}
+async function submit(){
+  if(!me.name){status("Pick your name first.");$("who").focus();return}
+  if(busy)return;
+  const doc={name:me.name.slice(0,40),days:[...me.days].sort(),homes:me.homes,rank:myRank(),at:Date.now()};
+  if(mode=="api"){busy=true;status("Submitting…");try{const r=await fetch("api/people",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(doc)});if(!r.ok)throw 0;loadedFor=slug(me.name);status("Submitted. You can come back and change it any time.");gotPeople(await apiList())}catch(x){status("Couldn't submit. Check your connection and try again.")}busy=false;return}
+  if(!db){status("Submitting isn't working here. Tap Copy my dates and send it to Khalid in the group chat.");return}
+  busy=true;status("Submitting…");
+  try{await db.doc("people/"+slug(me.name)).set(doc);loadedFor=slug(me.name);status("Submitted. You can come back and change it any time.")}
+  catch(x){status("Couldn't submit. You may need edit access, so use Copy my dates for now.")}
+  busy=false;
+}
+$("save").addEventListener("click",submit);$("save2").addEventListener("click",submit);
+
+try{const n=localStorage.getItem("gt-name");if(n)me.name=n}catch(x){}
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>me);
+const boot=d=>{if(d&&typeof d.name=="string"){me={name:d.name,days:d.days||[],homes:d.homes||[],rank:d.rank||[]};if(me.days.length||me.homes.length)loadedFor=slug(me.name)}renderAll();if(me.name){$("who").value=allNames().includes(me.name)?me.name:""}};
+if(hot?.ready)hot.ready(boot);else boot(null);
+
+function useClaude(){
+ if(window.claude?.use){
+  const timer=setTimeout(renderWins,10000);
+  window.claude.use("db").then(d=>{
+    db=d;if(!d){clearTimeout(timer);guest();renderWins();return}
+    mode="db";d.collection("people").onSnapshot(s=>{clearTimeout(timer);gotPeople(s.docs.map(x=>x.data()))},()=>{clearTimeout(timer);renderWins()});
+  }).catch(()=>{clearTimeout(timer);guest();renderWins()});
+ }else{guest()}
+}
+apiList().then(list=>{mode="api";gotPeople(list);setInterval(()=>apiList().then(gotPeople).catch(()=>{}),20000)}).catch(useClaude);
+}
+</script>
+</body>
+</html>
