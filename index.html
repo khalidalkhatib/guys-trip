@@ -136,7 +136,7 @@ details[open] .ch{transform:rotate(90deg)}
 <main class="dests">
 <div class="wrap">
 <h2>Where to?</h2>
-<p class="sub">Tap a spot to see things to do and the houses. Heart the ones you'd book, then hit Submit up top.</p>
+<p class="sub">Tap a spot to see things to do and the houses.</p>
 <div id="list"></div>
 <section class="rank" aria-labelledby="rkT"><h2 id="rkT">Rank the spots</h2><p class="sub">Using the name you picked up top. Put your favorite first with the arrows, then hit Submit at the top or the button below.</p><ol id="rk"></ol><button class="btn" id="save2">Submit my picks</button><h3 style="margin:22px 0 8px;font-size:18px">Group ranking so far</h3><div class="wins" id="grk"></div></section>
 </div>
@@ -246,7 +246,7 @@ const open=new Set();
 function hearts(id){return people.filter(p=>Array.isArray(p.homes)&&p.homes.includes(id)).length}
 const more=new Set();
 function card(x,d){const c=hearts(x.id),on=me.homes.includes(x.id);
-  return `<article class="card${x.f?" feat":""}"><div class="ph">${x.img?`<button class="phb" data-gal="${x.id}" aria-label="See photos of ${x.n}"><img src="${x.img}" alt="${x.n}" loading="lazy">${x.g?`<span class="cnt">${x.g.length+1} photos</span>`:""}</button>`:art(d)}</div><div class="b"><h3>${x.n}</h3><div class="spec">${x.s}</div>${x.beds?`<div class="beds">🛏 ${x.beds}</div>`:""}<p class="am">${x.a}</p><div class="act">${x.g?`<button class="pbtn" data-gal="${x.id}">Photos</button>`:""}<a href="${x.u}" target="_blank" rel="noopener">Listing</a><button class="heart" data-h="${x.id}" aria-pressed="${on}" aria-label="Heart ${x.n}">♥ ${c||""}</button></div></div></article>`}
+  return `<article class="card${x.f?" feat":""}"><div class="ph">${x.img?`<button class="phb" data-gal="${x.id}" aria-label="See photos of ${x.n}"><img src="${x.img}" alt="${x.n}" loading="lazy">${x.g?`<span class="cnt">${x.g.length+1} photos</span>`:""}</button>`:art(d)}</div><div class="b"><h3>${x.n}</h3><div class="spec">${x.s}</div>${x.beds?`<div class="beds">🛏 ${x.beds}</div>`:""}<p class="am">${x.a}</p><div class="act">${x.g?`<button class="pbtn" data-gal="${x.id}">Photos</button>`:""}<a href="${x.u}" target="_blank" rel="noopener">Listing</a></div></div></article>`}
 function renderList(){
   $("list").innerHTML=D.map(d=>{
     const all=H.filter(x=>x.d==d.id),fe=all.filter(x=>x.f),rest=all.filter(x=>!x.f),show=fe.length&&!more.has(d.id)?fe:all;
