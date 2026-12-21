@@ -89,7 +89,7 @@ a{color:inherit}button,select,input{font:inherit}button{cursor:pointer}
 <div class="key"><span style="--c:var(--go)">You're free</span><span style="--c:var(--soft)">Close to Ramadan</span><span style="--c:var(--off)">Ramadan (expected from Feb 8)</span><span style="--c:var(--acc)">Number = guys free that day</span></div>
 <div class="months" id="cal"></div>
 <button class="out" id="out">I'm out… because I'm a loser 😔</button>
-<div><h3 style="font-size:18px;margin-bottom:8px">Best Thursday–Sunday stretches so far</h3><div class="wins" id="wins"></div></div>
+<div><h3 style="font-size:18px;margin-bottom:8px">Most guys free, days in a row</h3><div class="wins" id="wins"></div></div>
 </div>
 </div>
 </header>
@@ -236,17 +236,17 @@ function renderCal(){
   $("cal").innerHTML=`<div class="mo"><h3>January 1 – February 13, 2027</h3><div class="cal">${cells}</div></div>`;
 }
 function renderWins(){
-  const rows=[];
-  for(let d=new Date(2026,11,31);iso(d)<="2027-01-28";d.setDate(d.getDate()+1)){
-    if(d.getDay()!=4)continue;
-    const ks=[0,1,2,3].map(o=>iso(new Date(d.getFullYear(),d.getMonth(),d.getDate()+o)));
-    if(ks[3]>=RAM)continue;
-    const who=people.filter(p=>Array.isArray(p.days)&&ks.every(k=>p.days.includes(k)));
-    rows.push({l:`${d.toLocaleString("en-US",{month:"short"})} ${d.getDate()}–${new Date(d.getFullYear(),d.getMonth(),d.getDate()+3).getDate()}`,who,cau:ks[0]>=CAUTION});
-  }
+  const days=[];for(let d=new Date(2027,0,1);iso(d)<RAM;d.setDate(d.getDate()+1))days.push(iso(d));
+  const free=people.filter(p=>!p.out&&Array.isArray(p.days)&&p.days.length);
+  const fmt=k=>{const [y,m,dd]=k.split("-").map(Number);return new Date(y,m-1,dd).toLocaleString("en-US",{month:"short",day:"numeric"})};
+  const runs=[];
+  for(let i=0;i<days.length;i++){let who=free.filter(p=>p.days.includes(days[i]));
+    for(let j=i+1;j<days.length&&who.length;j++){who=who.filter(p=>p.days.includes(days[j]));if(who.length)runs.push({i,j,who})}}
+  runs.sort((a,b)=>b.who.length-a.who.length||(b.j-b.i)-(a.j-a.i)||a.i-b.i);
+  const pick=[];for(const r of runs){if(pick.length>=4)break;if(pick.some(q=>r.i<=q.j&&q.i<=r.j))continue;pick.push(r)}
   const max=Math.max(1,people.length);
-  rows.sort((a,b)=>b.who.length-a.who.length);
-  $("wins").innerHTML=!people.length?`<p class="status">${db?"No one has submitted yet.":"Group results show here for guys signed into Claude. No account? Send your dates to Khalid in the group chat."}</p>`:rows.map(r=>`<div class="win"><span>${r.l}${r.cau?" ⚠":""}</span><span class="t"><i style="width:${r.who.length/max*100}%"></i></span><b>${r.who.length}</b><small>${r.who.map(p=>esc(p.name)).join(", ")||"Nobody yet"}</small></div>`).join("")+`${people.some(p=>p.out)?`<p class="status"><b>Out:</b> ${people.filter(p=>p.out).map(p=>esc(p.name)).join(", ")} 😔</p>`:""}<p class="status">${people.length} of the group answered. ⚠ means close to Ramadan.</p>`;
+  const head=!people.length?`<p class="status">${db||mode=="api"?"No one has submitted yet.":"Group results show here once people submit."}</p>`:!pick.length?`<p class="status">No two days in a row line up yet.</p>`:pick.map(r=>{const a=days[r.i],z=days[r.j],m1=a.slice(5,7)==z.slice(5,7);return `<div class="win"><span>${fmt(a)}–${m1?Number(z.slice(8)):fmt(z)}${z>=CAUTION?" ⚠":""}</span><span class="t"><i style="width:${r.who.length/max*100}%"></i></span><b>${r.who.length}</b><small>${r.j-r.i+1} days in a row · ${r.who.map(p=>esc(p.name)).join(", ")}</small></div>`}).join("");
+  $("wins").innerHTML=head+(people.length?`${people.some(p=>p.out)?`<p class="status"><b>Out:</b> ${people.filter(p=>p.out).map(p=>esc(p.name)).join(", ")} 😔</p>`:""}<p class="status">${people.length} of the group answered. ⚠ means close to Ramadan.</p>`:"");
 }
 
 /* ---------- destinations ---------- */
