@@ -77,7 +77,6 @@ a{color:inherit}button,select,input{font:inherit}button{cursor:pointer}
 <label>Your name<select id="who"></select></label>
 <label id="otherL" hidden>Type your name<input id="other" autocomplete="given-name"></label>
 <button class="btn" id="save">Submit</button>
-<button class="btn ghost" id="copy">Copy my dates</button>
 <span class="status" id="st" role="status"></span>
 </div>
 <div class="key"><span style="--c:var(--go)">You're free</span><span style="--c:var(--soft)">Close to Ramadan</span><span style="--c:var(--off)">Ramadan (expected from Feb 8)</span><span style="--c:var(--acc)">Number = guys free that day</span></div>
@@ -238,7 +237,7 @@ function renderWins(){
   }
   const max=Math.max(1,people.length);
   rows.sort((a,b)=>b.who.length-a.who.length);
-  $("wins").innerHTML=!people.length?`<p class="status">${db?"No one has submitted yet.":"Group results show here for guys signed into Claude. No account? Tap Copy my dates and send it to Khalid in the group chat."}</p>`:rows.map(r=>`<div class="win"><span>${r.l}${r.cau?" ⚠":""}</span><span class="t"><i style="width:${r.who.length/max*100}%"></i></span><b>${r.who.length}</b><small>${r.who.map(p=>esc(p.name)).join(", ")||"Nobody yet"}</small></div>`).join("")+`<p class="status">${people.length} of the group answered. ⚠ means close to Ramadan.</p>`;
+  $("wins").innerHTML=!people.length?`<p class="status">${db?"No one has submitted yet.":"Group results show here for guys signed into Claude. No account? Send your dates to Khalid in the group chat."}</p>`:rows.map(r=>`<div class="win"><span>${r.l}${r.cau?" ⚠":""}</span><span class="t"><i style="width:${r.who.length/max*100}%"></i></span><b>${r.who.length}</b><small>${r.who.map(p=>esc(p.name)).join(", ")||"Nobody yet"}</small></div>`).join("")+`<p class="status">${people.length} of the group answered. ⚠ means close to Ramadan.</p>`;
 }
 
 /* ---------- destinations ---------- */
@@ -267,7 +266,7 @@ function renderRank(){const r=myRank();$("rk").innerHTML=r.map((id,i)=>`<li><b>$
   const max=Math.max(1,...Object.values(pts));
   $("grk").innerHTML=ranked.length?D.map(d=>({d,v:pts[d.id]})).sort((a,b)=>b.v-a.v).map((o,i)=>`<div class="win"><span>${i+1}. ${o.d.n}</span><span class="t"><i style="width:${o.v/max*100}%"></i></span><b>${o.v}</b></div>`).join("")+`<p class="status">${ranked.length} ranked so far. A 1st place vote earns ${n} points, last place earns 1.</p>`:`<p class="status">No rankings yet.</p>`}
 function renderAll(){renderWho();renderCal();renderWins();renderList();renderRank()}
-function guest(){$("save").hidden=true;$("save2").hidden=true;$("copy").className="btn";status("No Claude account? Pick your name, tap your days, then Copy my dates and send it to Khalid.")}
+function guest(){$("save").hidden=true;$("save2").hidden=true;status("Submitting isn't available here. Send your dates to Khalid in the group chat.")}
 function status(t){$("st").textContent=t}
 
 function loadMine(){
@@ -302,7 +301,6 @@ function summary(){
   const rk=myRank().map((id,i)=>`${i+1}. ${D.find(d=>d.id==id).n}`).join(", ");
   return `${me.name||"Me"} is free: ${ds}.${hs?` Houses I like: ${hs}.`:""} My ranking: ${rk}.`;
 }
-$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(summary());status("Copied. Paste it in the group chat.")}catch(x){status(summary())}});
 let busy=false,mode="";
 async function apiList(){const r=await fetch("api/people",{cache:"no-store"});if(!r.ok)throw 0;const j=await r.json();if(!Array.isArray(j.people))throw 0;return j.people}
 function gotPeople(list){people=list.filter(p=>p&&typeof p.name=="string");if(me.name)loadMine();renderWho();renderCal();renderWins();renderList();renderRank()}
@@ -311,10 +309,10 @@ async function submit(){
   if(busy)return;
   const doc={name:me.name.slice(0,40),days:[...me.days].sort(),homes:me.homes,rank:myRank(),at:Date.now()};
   if(mode=="api"){busy=true;status("Submitting…");try{const r=await fetch("api/people",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(doc)});if(!r.ok)throw 0;loadedFor=slug(me.name);status("Submitted. You can come back and change it any time.");gotPeople(await apiList())}catch(x){status("Couldn't submit. Check your connection and try again.")}busy=false;return}
-  if(!db){status("Submitting isn't working here. Tap Copy my dates and send it to Khalid in the group chat.");return}
+  if(!db){status("Submitting isn't working here. Send your dates to Khalid in the group chat.");return}
   busy=true;status("Submitting…");
   try{await db.doc("people/"+slug(me.name)).set(doc);loadedFor=slug(me.name);status("Submitted. You can come back and change it any time.")}
-  catch(x){status("Couldn't submit. You may need edit access, so use Copy my dates for now.")}
+  catch(x){status("Couldn't submit. You may need edit access. Send your dates to Khalid in the group chat.")}
   busy=false;
 }
 $("save").addEventListener("click",submit);$("save2").addEventListener("click",submit);
