@@ -30,7 +30,8 @@ export default async function handler(req, res) {
       const homes = (Array.isArray(b.homes) ? b.homes : [])
         .filter(h => typeof h === "string" && /^[a-zA-Z0-9]{1,8}$/.test(h)).slice(0, 40);
       const rank = (Array.isArray(b.rank) ? b.rank : []).filter(r => DESTS.includes(r)).slice(0, DESTS.length);
-      const doc = { name, days: [...new Set(days)].sort(), homes: [...new Set(homes)], rank: [...new Set(rank)], at: Date.now() };
+      const out = b.out === true;
+      const doc = { name, out, days: out ? [] : [...new Set(days)].sort(), homes: [...new Set(homes)], rank: [...new Set(rank)], at: Date.now() };
       await db.hset(KEY, { [slug(name)]: JSON.stringify(doc) });
       return res.status(200).json({ ok: true });
     }

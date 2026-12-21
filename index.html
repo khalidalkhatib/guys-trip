@@ -31,6 +31,12 @@ a{color:inherit}button,select,input{font:inherit}button{cursor:pointer}
 .hero svg.bg{position:absolute;inset:auto 0 0 0;width:100%;height:55%;z-index:0}
 .box{background:var(--panel);color:var(--ink);border-radius:18px;padding:16px;display:grid;gap:14px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .who{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.ngrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;width:100%}
+.nm{min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;font-size:15px;position:relative}
+.nm[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.nm.done::after{content:"✓";position:absolute;top:2px;right:6px;font-size:11px;color:var(--go)}
+.nm.isout{text-decoration:line-through;opacity:.6}
+.out{justify-self:start;min-height:48px;padding:10px 18px;border-radius:12px;border:0;background:#d62f2f;color:#fff;font-weight:800;font-size:15px}
 .who label{display:grid;gap:4px;font-weight:600;font-size:14px}
 .who select,.who input{font-size:16px;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-width:200px}
 .btn{min-height:44px;padding:10px 18px;border-radius:10px;border:0;background:var(--acc);color:#fff;font-weight:800}
@@ -70,17 +76,19 @@ a{color:inherit}button,select,input{font:inherit}button{cursor:pointer}
 <div class="wrap">
 <div>
 <h1>Guys trip 2027</h1>
-<p>Thursday to Sunday, before Ramadan. Pick your name, tap every day you're free, and submit. Come back any time to change it.</p>
+<p>Pick your name, tap every day you're free, and submit. Come back any time to change it.</p>
 </div>
 <div class="box">
 <div class="who">
-<label>Your name<select id="who"></select></label>
+<div class="ngrid" id="ngrid" role="group" aria-label="Pick your name"></div>
+<label hidden>Your name<select id="who"></select></label>
 <label id="otherL" hidden>Type your name<input id="other" autocomplete="given-name"></label>
 <button class="btn" id="save">Submit</button>
 <span class="status" id="st" role="status"></span>
 </div>
 <div class="key"><span style="--c:var(--go)">You're free</span><span style="--c:var(--soft)">Close to Ramadan</span><span style="--c:var(--off)">Ramadan (expected from Feb 8)</span><span style="--c:var(--acc)">Number = guys free that day</span></div>
 <div class="months" id="cal"></div>
+<button class="out" id="out">I'm out… because I'm a loser 😔</button>
 <div><h3 style="font-size:18px;margin-bottom:8px">Best Thursday–Sunday stretches so far</h3><div class="wins" id="wins"></div></div>
 </div>
 </div>
@@ -211,6 +219,7 @@ function art(d){
 /* ---------- people & calendar ---------- */
 function allNames(){const s=new Map(NAMES.map(n=>[slug(n),n]));people.forEach(p=>{if(!s.has(slug(p.name)))s.set(slug(p.name),p.name)});return [...s.values()]}
 function renderWho(){
+  $("ngrid").innerHTML=allNames().map(n=>{const p=people.find(x=>slug(x.name)==slug(n));return `<button class="nm${p?(p.out?" isout":" done"):""}" data-nm="${esc(n)}" aria-pressed="${slug(n)==slug(me.name)}">${esc(n)}</button>`}).join("");
   const cur=$("who").value;
   $("who").innerHTML=`<option value="">Pick your name</option>`+allNames().map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join("");
   $("who").value=cur&&[...$("who").options].some(o=>o.value==cur)?cur:(me.name&&allNames().includes(me.name)?me.name:"");
@@ -237,7 +246,7 @@ function renderWins(){
   }
   const max=Math.max(1,people.length);
   rows.sort((a,b)=>b.who.length-a.who.length);
-  $("wins").innerHTML=!people.length?`<p class="status">${db?"No one has submitted yet.":"Group results show here for guys signed into Claude. No account? Send your dates to Khalid in the group chat."}</p>`:rows.map(r=>`<div class="win"><span>${r.l}${r.cau?" ⚠":""}</span><span class="t"><i style="width:${r.who.length/max*100}%"></i></span><b>${r.who.length}</b><small>${r.who.map(p=>esc(p.name)).join(", ")||"Nobody yet"}</small></div>`).join("")+`<p class="status">${people.length} of the group answered. ⚠ means close to Ramadan.</p>`;
+  $("wins").innerHTML=!people.length?`<p class="status">${db?"No one has submitted yet.":"Group results show here for guys signed into Claude. No account? Send your dates to Khalid in the group chat."}</p>`:rows.map(r=>`<div class="win"><span>${r.l}${r.cau?" ⚠":""}</span><span class="t"><i style="width:${r.who.length/max*100}%"></i></span><b>${r.who.length}</b><small>${r.who.map(p=>esc(p.name)).join(", ")||"Nobody yet"}</small></div>`).join("")+`${people.some(p=>p.out)?`<p class="status"><b>Out:</b> ${people.filter(p=>p.out).map(p=>esc(p.name)).join(", ")} 😔</p>`:""}<p class="status">${people.length} of the group answered. ⚠ means close to Ramadan.</p>`;
 }
 
 /* ---------- destinations ---------- */
@@ -271,19 +280,21 @@ function status(t){$("st").textContent=t}
 
 function loadMine(){
   const p=people.find(p=>slug(p.name)==slug(me.name));
-  if(p&&loadedFor!=slug(me.name)){me.days=[...(p.days||[])];me.homes=[...(p.homes||[])];me.rank=Array.isArray(p.rank)?[...p.rank]:[];loadedFor=slug(me.name);status("Loaded your saved picks. Change them and submit again.")}
+  if(p&&loadedFor!=slug(me.name)){me.days=[...(p.days||[])];me.homes=[...(p.homes||[])];me.out=!!p.out;me.rank=Array.isArray(p.rank)?[...p.rank]:[];loadedFor=slug(me.name);status("Loaded your saved picks. Change them and submit again.")}
 }
 $("who").addEventListener("change",e=>{
   const v=e.target.value;$("otherL").hidden=v!="__other";
-  if(v=="__other"){me.name=$("other").value.trim();$("other").focus()}else{me.name=v;loadedFor="";me.days=[];me.homes=[];me.rank=[];loadMine()}
+  if(v=="__other"){me.name=$("other").value.trim();$("other").focus()}else{me.name=v;loadedFor="";me.days=[];me.homes=[];me.rank=[];me.out=false;loadMine()}
   try{localStorage.setItem("gt-name",me.name)}catch(x){}
   renderCal();renderList();renderRank();
 });
 $("other").addEventListener("change",e=>{me.name=e.target.value.trim();loadedFor="";loadMine();renderCal();renderList()});
 document.addEventListener("click",e=>{
   const d=e.target.closest(".d"),h=e.target.closest(".heart"),n=e.target.closest("[data-nav]");
-  if(d&&!d.disabled){const k=d.dataset.day;me.days=me.days.includes(k)?me.days.filter(x=>x!=k):[...me.days,k];d.classList.toggle("on");d.setAttribute("aria-pressed",me.days.includes(k));status("Not submitted yet")}
+  if(d&&!d.disabled){me.out=false;const k=d.dataset.day;me.days=me.days.includes(k)?me.days.filter(x=>x!=k):[...me.days,k];d.classList.toggle("on");d.setAttribute("aria-pressed",me.days.includes(k));status("Not submitted yet")}
   if(h){const id=h.dataset.h;me.homes=me.homes.includes(id)?me.homes.filter(x=>x!=id):[...me.homes,id];h.setAttribute("aria-pressed",me.homes.includes(id));status("Not submitted yet")}
+  const nb=e.target.closest("[data-nm]");if(nb){$("who").value=nb.dataset.nm;$("who").dispatchEvent(new Event("change"));renderWho();return}
+  if(e.target.closest("#out")){if(!me.name){status("Tap your name first.");return}me.out=true;me.days=[];renderCal();submit();return}
   const rb=e.target.closest("[data-rk]");if(rb&&!rb.disabled){const r=myRank(),i=r.indexOf(rb.dataset.rk),j=i+ +rb.dataset.dir;[r[i],r[j]]=[r[j],r[i]];me.rank=r;renderRank();status("Not submitted yet");return}
   const t=e.target.closest(".mt");if(t){mi=+t.dataset.mi;renderCal()}
   const gb=e.target.closest("[data-gal]");if(gb){openGal(gb.dataset.gal);return}
@@ -307,8 +318,8 @@ function gotPeople(list){people=list.filter(p=>p&&typeof p.name=="string");if(me
 async function submit(){
   if(!me.name){status("Pick your name first.");$("who").focus();return}
   if(busy)return;
-  const doc={name:me.name.slice(0,40),days:[...me.days].sort(),homes:me.homes,rank:myRank(),at:Date.now()};
-  if(mode=="api"){busy=true;status("Submitting…");try{const r=await fetch("api/people",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(doc)});if(!r.ok)throw 0;loadedFor=slug(me.name);status("Submitted. You can come back and change it any time.");gotPeople(await apiList())}catch(x){status("Couldn't submit. Check your connection and try again.")}busy=false;return}
+  const doc={name:me.name.slice(0,40),out:!!me.out,days:me.out?[]:[...me.days].sort(),homes:me.homes,rank:myRank(),at:Date.now()};
+  if(mode=="api"){busy=true;status("Submitting…");try{const r=await fetch("api/people",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(doc)});if(!r.ok)throw 0;loadedFor=slug(me.name);status(me.out?"Got it, you're marked as out. Tap some days and submit again if you change your mind.":"Submitted. You can come back and change it any time.");gotPeople(await apiList())}catch(x){status("Couldn't submit. Check your connection and try again.")}busy=false;return}
   if(!db){status("Submitting isn't working here. Send your dates to Khalid in the group chat.");return}
   busy=true;status("Submitting…");
   try{await db.doc("people/"+slug(me.name)).set(doc);loadedFor=slug(me.name);status("Submitted. You can come back and change it any time.")}
